@@ -1,0 +1,70 @@
+{
+  "name": "y3-dev-helper",
+  "displayName": {
+    "en": "Y3 Dev Helper",
+    "zh-CN": "Y3 开发助手"
+  },
+  "version": "0.2.0",
+  "minAppVersion": "0.0.0-beta.6",
+  "description": {
+    "en": "Run and debug Y3 Editor map projects in OhMyGame: launch/restart/stop the game, live helper logs, Lua console, and object table search.",
+    "zh-CN": "把 Y3 地图项目的运行与调试搬到 OhMyGame：启动/重启/停止游戏、实时游戏日志与 Lua 控制台、物编搜索，并把这些能力交给 AI 使用。"
+  },
+  "about": {
+    "en": "Brings the Y3-Helper workflow into OhMyGame for Y3 Editor map projects: runs a persistent local TCP helper daemon compatible with y3.develop.helper, launches/restarts/stops Game_x64h.exe, streams live game logs and script logs, executes Lua console commands in the running game, and searches all 12 Y3 object table categories via both a project Dock panel and agent CLI commands.",
+    "zh-CN": "把 Y3-Helper 的核心工作流带入 OhMyGame：通过持久化本地 TCP 守护进程兼容 y3.develop.helper 协议，支持启动/重启/停止 Game_x64h.exe、实时查看游戏日志与脚本日志、向运行中的游戏发送 Lua 控制台命令，并支持跨 12 类物编按名称/key/字段检索，同时提供项目侧边面板与 AI/CLI 命令。"
+  },
+  "try": [
+    {
+      "en": "Launch my Y3 map and check if there are any runtime errors.",
+      "zh-CN": "启动我的 Y3 地图，看看有没有报错。"
+    },
+    {
+      "en": "Set Guan Yu's physical attack to 120, then restart the game to verify.",
+      "zh-CN": "把关羽的攻击力改成 120，然后重启游戏验证。"
+    },
+    {
+      "en": "Search the object table for units named Guan Yu and inspect their fields.",
+      "zh-CN": "搜一下物编里叫“关羽”的单位和它的字段。"
+    }
+  ],
+  "icon": "assets/icon.svg",
+  "categories": ["engine", "testing"],
+  "programs": {
+    "node": {
+      "about": {
+        "en": "OhMyGame's bundled Node runtime for the Y3 TCP helper daemon",
+        "zh-CN": "OhMyGame 内置 Node，用于运行 Y3 实时日志与 Lua 控制台守护进程"
+      },
+      "find": ["@node"]
+    },
+    "y3-game": {
+      "about": {
+        "en": "Y3 Editor's Game_x64h.exe (if installed elsewhere, set via `omg plugin program y3-dev-helper y3-game <path>` or Settings › Plugins)",
+        "zh-CN": "Y3 编辑器游戏程序 Game_x64h.exe（自定义安装路径请运行 `omg plugin program y3-dev-helper y3-game <路径>` 或在 设置 › 插件 中配置）"
+      },
+      "find": [
+        "Game_x64h.exe",
+        "C:/Program Files*/Y3Editor*/Engine/Binaries/Win64/Game_x64h.exe",
+        "C:/Y3Editor*/Engine/Binaries/Win64/Game_x64h.exe",
+        "D:/*/Y3Editor*/Engine/Binaries/Win64/Game_x64h.exe",
+        "D:/Y3Editor*/Engine/Binaries/Win64/Game_x64h.exe",
+        "E:/Y3Editor*/Engine/Binaries/Win64/Game_x64h.exe"
+      ]
+    }
+  },
+  "skills": "skills",
+  "entries": "./entries.mjs",
+  "pages": [
+    {
+      "id": "main",
+      "place": "project",
+      "file": "panel/index.html",
+      "title": {
+        "en": "Y3 Dev Helper",
+        "zh-CN": "Y3 开发助手"
+      },
+      "area": "right"
+    }
+  ]
+}

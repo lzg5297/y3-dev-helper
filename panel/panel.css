@@ -1,74 +1,23 @@
-.kv {
-  display: grid;
-  grid-template-columns: 84px minmax(0, 1fr);
-  gap: 6px 12px;
-  align-items: baseline;
-  margin-bottom: 12px;
-}
-
-.kv > span:nth-child(odd) {
-  color: var(--color-text-muted, #8a8f98);
-  font-size: var(--text-sm, 12px);
-}
-
-.kv > span:nth-child(even) {
-  overflow-wrap: anywhere;
-}
-
-.path {
-  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Consolas, monospace);
-  font-size: 12px;
-}
-
-.hint {
-  margin: 8px 0 0;
-  color: var(--color-text-muted, #8a8f98);
-  font-size: var(--text-sm, 12px);
-}
-
-.actions {
-  display: flex;
-  gap: 8px;
-}
-
-.sources {
-  margin-bottom: 8px;
-}
-
-.execRow {
-  margin-top: 12px;
-}
-
-.execRow omg-input {
-  flex: 1;
-}
-
-.results {
-  margin-top: 12px;
-}
-
-.resultRow {
-  cursor: pointer;
-}
-
-.resultRow .value {
-  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Consolas, monospace);
-  font-size: 12px;
-  overflow-wrap: anywhere;
-}
-
+.body { display: flex; flex-direction: column; gap: var(--space-3, 12px); }
+.headerStatus { margin-inline-start: auto; }
+.hint { margin: 0; color: var(--color-text-secondary); font-size: var(--text-sm, 12px); }
+.inlineHint { margin-inline-start: var(--space-2, 8px); }
+.toolbarRow { margin-bottom: var(--space-2, 8px); }
+.execRow, .searchRow { margin-top: var(--space-2, 8px); }
+.execRow omg-input, .searchRow omg-input { flex: 1; min-width: 0; }
+.mono { font-family: var(--font-mono); font-size: var(--text-xs, 11px); overflow-wrap: anywhere; }
+.results { margin-top: var(--space-3, 12px); }
+.resultRow { cursor: pointer; }
+.detailBox { display: flex; flex-direction: column; gap: var(--space-2, 8px); margin-top: var(--space-3, 12px); }
 .detail {
-  margin: 12px 0 0;
-  padding: 12px;
-  border-radius: 8px;
-  background: var(--color-surface-raised, rgba(127, 127, 127, 0.08));
-  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Consolas, monospace);
-  font-size: 12px;
+  margin: 0;
+  padding: var(--space-3, 12px);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md, 8px);
+  background: var(--color-surface-raised);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs, 11px);
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
-
-.emptyRow {
-  color: var(--color-text-muted, #8a8f98);
-  font-size: var(--text-sm, 12px);
-}
+.emptyRow { color: var(--color-text-secondary); font-size: var(--text-sm, 12px); padding: var(--space-2, 8px) 0; }

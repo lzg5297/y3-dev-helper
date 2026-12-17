@@ -1,70 +1,89 @@
 <!doctype html>
-<html lang="zh-CN">
+<html>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Y3 开发助手</title>
+    <title>Y3 Dev Helper</title>
     <link rel="stylesheet" href="/_ohmygame/plugin-ui.css" />
     <link rel="stylesheet" href="./panel.css" />
     <script type="module" src="/_ohmygame/ui/1/index.js"></script>
     <script type="module" src="./main.js"></script>
   </head>
   <body>
-    <omg-page heading="Y3 开发助手" description="启动、调试和检索这张 Y3 地图。">
-      <omg-banner id="notice" tone="warning" heading="面板还不能操作项目" hidden>
-        请在插件概览里允许这个插件运行代码，然后重新打开面板。
-      </omg-banner>
+    <omg-panel>
+      <omg-command-button slot="header" id="launch" command="y3_dev_helper_launch" variant="primary" size="sm" quiet></omg-command-button>
+      <omg-command-button slot="header" id="restart" command="y3_dev_helper_restart" variant="secondary" size="sm" quiet></omg-command-button>
+      <omg-command-button slot="header" id="stop" command="y3_dev_helper_stop" variant="secondary" size="sm" quiet></omg-command-button>
+      <omg-status slot="header" id="headerStatus" class="headerStatus" tone="neutral"></omg-status>
 
-      <omg-section heading="地图">
-        <div class="kv">
-          <span>项目</span><span id="projectName">—</span>
-          <span>地图</span><span id="mapName">—</span>
-          <span>地图目录</span><span id="mapPath" class="path">—</span>
-          <span>编辑器</span><span id="editorState">—</span>
-          <span>云脚本</span><span id="cloudState">—</span>
-        </div>
-        <div class="actions">
-          <omg-command-button id="openFolder" command="open-folder" variant="secondary">打开地图目录</omg-command-button>
-        </div>
-      </omg-section>
+      <div class="body">
+        <omg-banner id="notice" tone="warning" hidden>
+          <span id="noticeBody"></span>
+          <omg-button slot="actions" id="copyCmd" variant="secondary" size="sm" hidden></omg-button>
+        </omg-banner>
 
-      <omg-section heading="运行">
-        <omg-stack direction="row" gap="2" wrap>
-          <omg-command-button id="launch" command="launch" variant="primary">启动游戏</omg-command-button>
-          <omg-command-button id="restart" command="restart" variant="secondary">重启</omg-command-button>
-          <omg-command-button id="stop" command="stop" variant="secondary">停止</omg-command-button>
-        </omg-stack>
-        <div class="kv">
-          <span>游戏</span><span id="gameState">—</span>
-          <span>助手端口</span><span id="portState">—</span>
-          <span>已连接</span><span id="clientState">—</span>
-        </div>
-        <p class="hint" id="runHint">启动后游戏会自动连上助手，日志和 Lua 控制台随即可用。</p>
-      </omg-section>
+        <p class="hint" id="runHint"></p>
 
-      <omg-section heading="日志与终端">
-        <omg-stack direction="row" gap="2" wrap class="sources">
-          <omg-button id="src-helper" variant="primary">助手</omg-button>
-          <omg-button id="src-game" variant="ghost">游戏脚本</omg-button>
-          <omg-button id="src-editor" variant="ghost">编辑器</omg-button>
-          <omg-button id="refreshLogs" variant="ghost">刷新</omg-button>
-        </omg-stack>
-        <omg-log id="log" follow empty="还没有日志。启动游戏后，这里的输出会实时出现。"></omg-log>
-        <omg-stack direction="row" gap="2" class="execRow">
-          <omg-input id="code" aria-label="Lua 命令" placeholder="Lua 命令，如 1+2 或 print(y3.game)"></omg-input>
-          <omg-button id="exec" variant="secondary">执行</omg-button>
-        </omg-stack>
-        <p class="hint" id="execHint">回车执行；输出会出现在助手日志里。</p>
-      </omg-section>
+        <omg-tabs id="tabs" value="logs">
+          <omg-tab name="logs" id="tabLogs">
+            <omg-stack direction="row" gap="2" align="center" wrap class="toolbarRow">
+              <omg-select id="logSource" size="sm" value="helper"></omg-select>
+              <omg-button id="refreshLogs" variant="ghost" size="sm"></omg-button>
+              <omg-button id="clearLog" variant="ghost" size="sm"></omg-button>
+            </omg-stack>
+            <omg-log id="log" follow></omg-log>
+            <omg-stack direction="row" gap="2" class="execRow">
+              <omg-input id="code"></omg-input>
+              <omg-button id="exec" variant="secondary"></omg-button>
+            </omg-stack>
+            <p class="hint" id="execHint"></p>
+          </omg-tab>
 
-      <omg-section heading="物编搜索" description="支持 #名称、#名称.字段、数字 key 与英文字段名。">
-        <omg-stack direction="row" gap="2">
-          <omg-input id="query" type="search" aria-label="物编搜索" placeholder="#关羽 或 #关羽.attack_phy"></omg-input>
-          <omg-button id="search" variant="secondary">搜索</omg-button>
-        </omg-stack>
-        <div id="results" class="results"></div>
-        <pre id="objectDetail" class="detail" hidden></pre>
-      </omg-section>
-    </omg-page>
+          <omg-tab name="search" id="tabSearch">
+            <omg-stack direction="row" gap="2" class="searchRow">
+              <omg-input id="query" type="search"></omg-input>
+              <omg-button id="search" variant="secondary"></omg-button>
+            </omg-stack>
+            <div id="results" class="results"></div>
+            <div id="detailBox" class="detailBox" hidden>
+              <pre id="objectDetail" class="detail"></pre>
+              <omg-stack direction="row" gap="2">
+                <omg-button id="copyFile" variant="ghost" size="sm"></omg-button>
+                <omg-button id="copyKey" variant="ghost" size="sm"></omg-button>
+              </omg-stack>
+            </div>
+          </omg-tab>
+
+          <omg-tab name="map" id="tabMap">
+            <omg-section id="mapSection">
+              <dl class="omg-kv">
+                <dt id="lblProject"></dt><dd id="projectName">—</dd>
+                <dt id="lblMap"></dt><dd id="mapName">—</dd>
+                <dt id="lblMapPath"></dt><dd id="mapPath" class="mono">—</dd>
+                <dt id="lblGameExe"></dt><dd id="gameBinaryState" class="mono">—</dd>
+                <dt id="lblGame"></dt><dd id="gameState">—</dd>
+                <dt id="lblPort"></dt><dd id="portState" class="mono">—</dd>
+                <dt id="lblClients"></dt><dd id="clientState">—</dd>
+                <dt id="lblCloud"></dt><dd id="cloudState">—</dd>
+              </dl>
+              <omg-stack direction="row" gap="2" wrap>
+                <omg-button id="copyMapPath" variant="secondary" size="sm"></omg-button>
+              </omg-stack>
+            </omg-section>
+
+            <omg-section id="cfgSection">
+              <omg-stack direction="column" gap="3">
+                <omg-input id="cfgMapPath"></omg-input>
+                <omg-input id="cfgPort" type="number"></omg-input>
+                <omg-stack direction="row" gap="2" align="center">
+                  <omg-button id="saveCfg" variant="secondary" size="sm"></omg-button>
+                  <span id="cfgHint" class="hint inlineHint"></span>
+                </omg-stack>
+              </omg-stack>
+            </omg-section>
+          </omg-tab>
+        </omg-tabs>
+      </div>
+    </omg-panel>
   </body>
 </html>
